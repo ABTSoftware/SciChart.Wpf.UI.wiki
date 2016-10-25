@@ -2,9 +2,41 @@ The Transitionz library is a WPF animation library which allows for easy animati
 
 ## Transitionz.Opacity
 
+It is possible to animate Opacity on Loaded, or Property Changed or via binding to a ViewModel property. To do this, use the Transitionz.Opacity property 
+
+![Transitionz.Opacity](https://github.com/ABTSoftware/SciChart.Wpf.UI/blob/master/Docs/Images/transitionz-opacity.gif)
+
 ## Transitionz.Translate
 
+It is possible to animate Opacity (and optionally translate) using Transitionz attached properties 
 
+To do this, use the following code:
+```XML
+<Window x:Class="WpfApplication15.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:tz="http://schemas.abtsoftware.co.uk/transitionz"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="350" Width="525">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="b2vc"></BooleanToVisibilityConverter>
+    </Window.Resources>
+    <Grid>
+        <CheckBox x:Name="CheckBox" Content="Is Visible?" IsChecked="False"></CheckBox>
+        <TextBlock Text="Hello World!" FontSize="44" HorizontalAlignment="Center" VerticalAlignment="Center"
+            Visibility="Collapsed"
+            tz:Transitionz.Opacity="{tz:OpacityParams From=0, To=1, Duration=200, TransitionOn=Visibility}"
+            tz:Transitionz.Translate="{tz:TranslateParams From='10,0', To='0,0', Duration=200, TransitionOn=Visibility}"
+            tz:Transitionz.Visibility="{Binding ElementName=CheckBox, Path=IsChecked, Converter={StaticResource b2vc}}"/>
+    </Grid>
+</Window>
+```
+
+Which results in this
+
+![Transitionz.Translate on PropertyChange](https://github.com/ABTSoftware/SciChart.Wpf.UI/blob/master/Docs/Images/transitionz-hello-world.gif)
 
 ## Transitionz.Blur
 
