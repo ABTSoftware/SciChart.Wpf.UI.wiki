@@ -10,7 +10,7 @@ The Transitionz library is a WPF animation library which allows for easy animati
 
 Animate blur on property change, loaded or via binding to viewmodel property. In the example below we animate Opacity and Blur on loaded 
 
-``
+```xml
 <Window x:Class="WpfApplication15.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -25,4 +25,5 @@ Animate blur on property change, loaded or via binding to viewmodel property. In
                    tz:Transitionz.Opacity="{tz:OpacityParams Duration=2000, From=0, To=1, TransitionOn=Loaded}"
                    tz:Transitionz.Blur="{tz:BlurParams Duration=2000, From=20, To=0, TransitionOn=Loaded}"/>
     </Grid>
-</Window>``
+</Window>
+```
