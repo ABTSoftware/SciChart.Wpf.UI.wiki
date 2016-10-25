@@ -1,4 +1,8 @@
-The Transitionz library is a WPF animation library which allows for easy animating of Opacity, Blur, or Position Transforms on Visibility change with simple XAML markup extensions. Some simple examples below: 
+The Transitionz library is a WPF animation library which allows for easy animating of Opacity, Blur, or Position Transforms on Visibility change with simple XAML markup extensions. 
+
+[NuGet Package](https://www.nuget.org/packages/SciChart.WPF.UI.Transitionz/)
+
+Some simple examples below: 
 
 ## Transitionz.Opacity
 
@@ -26,9 +30,8 @@ It is possible to animate Opacity on Loaded, or Property Changed or via binding 
 
 ## Transitionz.Translate
 
-It is possible to animate Opacity (and optionally translate) using Transitionz attached properties 
+It is possible to animate Opacity and translate on Visibility Changed. To do this, use the Transitionz.Translate, Transitionz.Opacity and TransitionOn.Visibility properties
 
-To do this, use the following code:
 ```XML
 <Window x:Class="WpfApplication15.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -58,7 +61,11 @@ Which results in this
 
 ## Transitionz.Blur
 
-Animate blur on property change, loaded or via binding to viewmodel property. In the example below we animate Opacity and Blur on loaded 
+Animate blur on property change, loaded or via binding to viewmodel property. 
+
+#### Animate Blur on Loaded 
+
+In the example below we animate Opacity and Blur on loaded 
 
 ```xml
 <Window x:Class="WpfApplication15.MainWindow"
@@ -81,6 +88,8 @@ Animate blur on property change, loaded or via binding to viewmodel property. In
 Which results in the following:
 
 ![Transitionz.Blur on Loaded](https://github.com/ABTSoftware/SciChart.Wpf.UI/blob/master/Docs/Images/transitionz-blur-on-loaded.gif)
+
+#### Animate Blur on Property Changed
 
 It is also possible to animate blur on PropertyChanged, by using code similar to the following
 
@@ -143,3 +152,4 @@ namespace WpfApplication15
 Which results in the following on checked-change:
 
 ![Transitionz.Blur on Checked Change](https://github.com/ABTSoftware/SciChart.Wpf.UI/blob/master/Docs/Images/transitionz-blur.gif)
+
