@@ -27,3 +27,8 @@ Animate blur on property change, loaded or via binding to viewmodel property. In
     </Grid>
 </Window>
 ```
+
+Which results in the following:
+
+![Transitionz.Blur on Loaded](https://github.com/ABTSoftware/SciChart.Wpf.UI/blob/master/Docs/Images/transitionz-blur-on-loaded.gif)
+
