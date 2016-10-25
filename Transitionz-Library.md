@@ -153,3 +153,123 @@ Which results in the following on checked-change:
 
 ![Transitionz.Blur on Checked Change](https://github.com/ABTSoftware/SciChart.Wpf.UI/blob/master/Docs/Images/transitionz-blur.gif)
 
+## Complex Usages
+
+You can animate an entire page with several Transitionz attached properties to achieve complex effects. For example, the SciChart WPF Licensing Wizard uses Transitionz to animate several elements as follows:
+
+![Transitionz Complex Example](https://github.com/ABTSoftware/SciChart.Wpf.UI/blob/master/Docs/Images/transitionz-complex-example.gif)
+
+Code for the Homepage above is as follows. Note, this won't be compilable, but shows you how and where we have used Transitionz to achieve the above effects in WPF.
+
+```XML
+<Window x:Class="SciChart.LicensingWizard.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:abt="http://schemas.abtsoftware.co.uk/presentation"
+        xmlns:pages="clr-namespace:SciChart.LicensingWizard.Pages"
+        xmlns:tz="http://schemas.abtsoftware.co.uk/transitionz"
+        WindowStartupLocation="CenterScreen"
+        Title="SciChart | Licensing Wizard" Height="600" Width="800">
+    
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type pages:ActivationPageViewModel}">
+            <pages:ActivationPageView
+                tz:Transitionz.Translate="{tz:TranslateParams Duration=400, From='30,0', To='0,0', Ease={StaticResource SlideEase}, TransitionOn=Loaded}"
+                tz:Transitionz.Opacity="{tz:OpacityParams Duration=400, From=0, To=1.0, TransitionOn=Loaded}"/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pages:HomePageViewModel}">
+            <pages:HomePageView
+                tz:Transitionz.Translate="{tz:TranslateParams Duration=400, From='30,0', To='0,0', Ease={StaticResource SlideEase}, TransitionOn=Loaded}"
+                tz:Transitionz.Opacity="{tz:OpacityParams Duration=400, From=0, To=1.0, TransitionOn=Loaded}"/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pages:DeactivationPageViewModel}">
+            <pages:DeactivationPageView
+                tz:Transitionz.Translate="{tz:TranslateParams Duration=400, From='30,0', To='0,0', Ease={StaticResource SlideEase}, TransitionOn=Loaded}"
+                tz:Transitionz.Opacity="{tz:OpacityParams Duration=400, From=0, To=1.0, TransitionOn=Loaded}"/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pages:ManualActivationPageViewModel}">
+            <pages:ManualActivationPageView
+                tz:Transitionz.Translate="{tz:TranslateParams Duration=400, From='30,0', To='0,0', Ease={StaticResource SlideEase}, TransitionOn=Loaded}"
+                tz:Transitionz.Opacity="{tz:OpacityParams Duration=400, From=0, To=1.0, TransitionOn=Loaded}"/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type pages:ProxySettingsPageViewModel}">
+            <pages:ProxyPageView
+                tz:Transitionz.Translate="{tz:TranslateParams Duration=400, From='30,0', To='0,0', Ease={StaticResource SlideEase}, TransitionOn=Loaded}"
+                tz:Transitionz.Opacity="{tz:OpacityParams Duration=400, From=0, To=1.0, TransitionOn=Loaded}"/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid >
+        <!-- Background Image -->
+        <Grid.Background>
+            <ImageBrush AlignmentX="Center"
+                        AlignmentY="Top"                        
+                        ImageSource="/Resources/Images/HomeBackground.jpg"
+                        Stretch="Fill" />
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Background light -->
+        <Rectangle Grid.RowSpan="3" Opacity="0.8" Margin="0"
+                   tz:Transitionz.Opacity="{tz:OpacityParams BeginTime=0, Duration=2500, From=0, To=1}">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.5,0.5" RadiusX="1.5" RadiusY="1" GradientOrigin="0.5,0.5">
+                    <RadialGradientBrush.GradientStops>
+                        <GradientStop Color="#FFFFFFFF" Offset="0" />
+                        <GradientStop Color="#00000000" Offset="0.6" />
+                    </RadialGradientBrush.GradientStops>
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- Background border -->
+        <Rectangle Grid.Row="0" Grid.RowSpan="3"
+                   Margin="7"
+                   Style="{StaticResource rectangleStyle}" />
+
+        <!-- Title Bar -->
+        <Border Grid.Row="0" Margin="8" CornerRadius="2,2,0,0"
+                Background="{StaticResource HeaderBrush}">
+            <Viewbox Stretch="Uniform" HorizontalAlignment="Left" Margin="10,0,260,5">
+                <TextBlock FontFamily="Segoe UI" FontSize="76" Foreground="White" Opacity="0"
+                           tz:Transitionz.Opacity="{tz:OpacityParams BeginTime=0, Duration=500, From=0, To=0.3, TransitionOn=DataContextChanged}"
+                           Text="{Binding CurrentPage.Title, Converter={StaticResource ToUpperConverter}}" />
+            </Viewbox>
+        </Border>
+
+        <!-- SciChart Logo -->
+        <Image Grid.Row="0" HorizontalAlignment="Right" Margin="20,30" Width="220"
+               Height="50"
+               Source="/Resources/Images/scichartlogo.png"
+               tz:Transitionz.Opacity="{tz:OpacityParams BeginTime=0, Duration=2000, From=0, To=0.8}" 
+               tz:Transitionz.Translate="{tz:TranslateParams BeginTime=0, Duration=400, From='0,25', To='0,0', Ease={StaticResource SlideEase}}"/>
+
+        <!-- Homepage Specific controls -->
+        <Grid Grid.Row="1" Grid.RowSpan="2">
+
+            <TextBlock FontFamily="Segoe UI" FontSize="76" Foreground="#1FFFFFFF" Text="LICENSING"
+                       Opacity="0"
+                       Margin="10"
+                       tz:Transitionz.Translate="{tz:TranslateParams BeginTime=1000, Duration=1000, From='500,0', To='0,0', Ease={StaticResource SlideEase}}"
+                       tz:Transitionz.Opacity="{tz:OpacityParams BeginTime=1000, Duration=2000, From=0, To=0.8, AutoReverse=True}" />
+
+            <TextBlock FontFamily="Segoe UI" FontSize="130" Foreground="#1FFFFFFF" Text="ACTIVATION"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Bottom"
+                       Opacity="0"
+                       tz:Transitionz.Translate="{tz:TranslateParams BeginTime=1500, Duration=1000, From='50,0', To='0,0', Ease={StaticResource SlideEase}}"
+                       tz:Transitionz.Opacity="{tz:OpacityParams BeginTime=1500, Duration=2000, From=0, To=1.0, AutoReverse=True}">
+                <TextBlock.Margin>10,10,10,50</TextBlock.Margin>
+            </TextBlock>
+        </Grid>
+
+        ...
+    </Grid>
+</Window>
+
+```
