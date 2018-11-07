@@ -1,5 +1,7 @@
 The SciChart.UI.Bootstrap library provides a bootstrapper class which automatically discovers & registers types with a Unity Container, depending on attributes and various flags.
 
+Can be used in client or server applications (including .NET Core, .NET Framework), and has no dependency on WPF or UWP assemblies. 
+
 [NuGet Package](https://www.nuget.org/packages/SciChart.UI.Bootstrap/) 
 
 ## Dependencies for SciChart.UI.Bootstrap
@@ -68,11 +70,37 @@ public class Foobar : IFooBar
 
 A bootstrapper class which can bse used to discover types in your application to register with the Unity Container, decovered with the [ExportType] attribute. 
 
+Usage 
+
+```
+    public partial class App : Application
+    {
+        private AbtBootstrapper _bootstrapper;
+
+        public App()
+        {
+            _bootstrapper = new AbtBootstrapper(new UnityContainer(), new AttributedTypeDiscoveryService(new AutoAssemblyDiscovery()));
+            _bootstrapper.Initialize();
+
+             // At this point, your container now contains all the types decorated with [ExportType] attribute
+             // You may resolve them as normal in Unity 
+        }
+    }
+```
+
 ### AttributedTypeDiscoveryService
+
+A type of discovery service which searches for types decorated with the [ExportType] attribute for registration with the Unity Container. 
 
 ### AutoAssemblyDiscovery
 
+A type of discovery service which automatically searches for assemblies, scanning the output directory and registering with the Unity Container. 
+
+All assemblies are scanned and you can exclude some for faster startup by passing in the `params string[] asmsToExclude` to the constructor.
+
 ### ExplicitAssemblyDiscovery
+
+A type of discovery service which allows explicit listing of assemblies to scan for the [ExportType] attribute & for registering with the Unity Container. 
 
 
 
