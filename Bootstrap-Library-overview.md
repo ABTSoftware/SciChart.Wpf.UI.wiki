@@ -15,11 +15,13 @@ An attribute used to decorate classes to denote them for automatic registration 
 
 Some examples 
 
-```public interface IFoo
+```
+public interface IFoo
 {
 }
 
 // This type is automatically registered with the Unity Container 
+// Every time IFoo is resolved, you get a new instance
 [ExportType(typeof(IFoo))]
 public class Foo : IFoo
 {
@@ -34,6 +36,7 @@ public interface IBar
 }
 
 // This type is automatically registered as a Singleton with the Unity Container 
+// Every time IBar is resolved, you get the same instance 
 [ExportType(typeof(IBar), CreateAs.Singleton)]
 public class Bar : IBar
 {
@@ -48,6 +51,9 @@ public interface IFooBar
 }
 
 // This type is automatically registered as a Singleton and resolved by name 
+// Every time IFooBar is resolved with name="FooBar", 
+// e.g. container.Resolve<IFooBar>("FooBar") 
+// you get the same instance 
 [ExportType(typeof(IFooBar), CreateAs.Singleton, DataMode.Any, "FooBar")]
 public class Foobar : IFooBar
 {
