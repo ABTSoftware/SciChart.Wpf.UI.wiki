@@ -68,7 +68,7 @@ public class Foobar : IFooBar
 
 ### AbtBootstrapper
 
-A bootstrapper class which can bse used to discover types in your application to register with the Unity Container, decovered with the [ExportType] attribute. 
+A bootstrapper class which can be used to discover types in your application to register with the Unity Container, decovered with the `[ExportType]` attribute. 
 
 Usage 
 
@@ -100,7 +100,7 @@ All assemblies are scanned and you can exclude some for faster startup by passin
 
 ### ExplicitAssemblyDiscovery
 
-A type of discovery service which allows explicit listing of assemblies to scan for the [ExportType] attribute & for registering with the Unity Container. 
+A type of discovery service which allows explicit listing of assemblies to scan for the `[ExportType]` attribute & for registering with the Unity Container. 
 
 
 
