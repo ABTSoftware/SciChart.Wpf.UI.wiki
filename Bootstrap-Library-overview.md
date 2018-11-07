@@ -15,7 +15,7 @@ An attribute used to decorate classes to denote them for automatic registration 
 
 Some examples 
 
-`public interface IFoo
+```public interface IFoo
 {
 }
 
@@ -56,8 +56,8 @@ public class Foobar : IFooBar
 	{
 	}
 }
+```
 
-`
 ### AbtBootstrapper
 
 A bootstrapper class which can bse used to discover types in your application to register with the Unity Container, decovered with the [ExportType] attribute. 
