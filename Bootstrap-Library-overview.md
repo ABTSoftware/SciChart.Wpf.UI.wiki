@@ -79,11 +79,13 @@ Usage
 
         public App()
         {
-            _bootstrapper = new AbtBootstrapper(new UnityContainer(), new AttributedTypeDiscoveryService(new AutoAssemblyDiscovery()));
+            var container = new UnityContainer();
+            _bootstrapper = new AbtBootstrapper(container, new AttributedTypeDiscoveryService(new AutoAssemblyDiscovery()));
             _bootstrapper.Initialize();
 
              // At this point, your container now contains all the types decorated with [ExportType] attribute
              // You may resolve them as normal in Unity 
+             var foo = container.Resolve<IFoo>();
         }
     }
 ```
